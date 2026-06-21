@@ -1,0 +1,201 @@
+openapi: 3.0.0
+info:
+  title: lab_four
+  version: 1.0.0
+paths:
+  /users/:
+    get:
+      summary: list users
+      operationId: list users
+      description: ''
+      tags:
+        - /home/zeyad/bruno/lab_four/users/list users.bru
+      responses:
+        '200':
+          description: ''
+    post:
+      summary: create user
+      operationId: create user
+      description: ''
+      tags:
+        - /home/zeyad/bruno/lab_four/users/create user.bru
+      responses:
+        '200':
+          description: ''
+      requestBody:
+        $ref: '#/components/requestBodies/create_user'
+  /users/:id:
+    get:
+      summary: get user by id
+      operationId: get user by id
+      description: ''
+      tags:
+        - /home/zeyad/bruno/lab_four/users/get user by id.bru
+      responses:
+        '200':
+          description: ''
+      parameters:
+        - name: id
+          in: query
+          description: ''
+          required: true
+          example: '2'
+    delete:
+      summary: delete user
+      operationId: delete user
+      description: ''
+      tags:
+        - /home/zeyad/bruno/lab_four/users/delete user.bru
+      responses:
+        '200':
+          description: ''
+      parameters:
+        - name: id
+          in: query
+          description: ''
+          required: true
+          example: '1'
+    patch:
+      summary: update user
+      operationId: update user
+      description: ''
+      tags:
+        - /home/zeyad/bruno/lab_four/users/update user.bru
+      responses:
+        '200':
+          description: ''
+      parameters:
+        - name: id
+          in: query
+          description: ''
+          required: true
+          example: '2'
+      requestBody:
+        $ref: '#/components/requestBodies/update_user'
+  /posts/:
+    post:
+      summary: create post
+      operationId: create post
+      description: ''
+      tags:
+        - /home/zeyad/bruno/lab_four/posts/create post.bru
+      responses:
+        '200':
+          description: ''
+      requestBody:
+        $ref: '#/components/requestBodies/create_post'
+    get:
+      summary: list posts
+      operationId: list posts
+      description: ''
+      tags:
+        - /home/zeyad/bruno/lab_four/posts/list posts.bru
+      responses:
+        '200':
+          description: ''
+  /posts/:id:
+    delete:
+      summary: delete post
+      operationId: delete post
+      description: ''
+      tags:
+        - /home/zeyad/bruno/lab_four/posts/delete post.bru
+      responses:
+        '200':
+          description: ''
+      parameters:
+        - name: id
+          in: query
+          description: ''
+          required: true
+          example: '2'
+    get:
+      summary: get post by id
+      operationId: get post by id
+      description: ''
+      tags:
+        - /home/zeyad/bruno/lab_four/posts/get post by id.bru
+      responses:
+        '200':
+          description: ''
+      parameters:
+        - name: id
+          in: query
+          description: ''
+          required: true
+          example: ''
+    patch:
+      summary: update post
+      operationId: update post
+      description: ''
+      tags:
+        - /home/zeyad/bruno/lab_four/posts/update post.bru
+      responses:
+        '200':
+          description: ''
+      parameters:
+        - name: id
+          in: query
+          description: ''
+          required: true
+          example: '1'
+      requestBody:
+        $ref: '#/components/requestBodies/update_post'
+servers:
+  - url: http://localhost:3000
+components:
+  schemas:
+    create_user:
+      type: object
+      properties:
+        name:
+          type: string
+    update_user:
+      type: object
+      properties:
+        name:
+          type: string
+    create_post:
+      type: object
+      properties:
+        title:
+          type: string
+        content:
+          type: string
+        user_id:
+          type: number
+    update_post:
+      type: object
+      properties:
+        title:
+          type: string
+  requestBodies:
+    create_user:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/create_user'
+      description: ''
+      required: true
+    update_user:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/update_user'
+      description: ''
+      required: true
+    create_post:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/create_post'
+      description: ''
+      required: true
+    update_post:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/update_post'
+      description: ''
+      required: true
+  securitySchemes: {}
